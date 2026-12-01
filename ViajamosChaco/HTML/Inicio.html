@@ -91,7 +91,7 @@
         </div>
 
         <nav class="pie-enlaces" aria-label="Enlaces del pie de página">
-            <a href="sobre-nosotros.html">Sobre nosotros</a>
+            <a href="#nosotros">Sobre nosotros</a>
             <a href="#terminos">Términos</a>
             <a href="#contacto">Contacto</a>
         </nav>
@@ -164,9 +164,15 @@
                     Creá tu cuenta para comenzar a viajar.
                 </p>
 
-                <label for="nombre-registro">Nombre completo</label>
+                <label for="nombre-registro">Nombre</label>
                 <input type="text" id="nombre-registro"
-                    placeholder="Tu nombre" required>
+                    placeholder="Tu nombre" autocomplete="given-name"
+                    maxlength="50" required>
+
+                <label for="apellido-registro">Apellido</label>
+                <input type="text" id="apellido-registro"
+                    placeholder="Tu apellido" autocomplete="family-name"
+                    maxlength="50" required>
 
                 <label for="correo-registro">Correo electrónico</label>
                 <input type="email" id="correo-registro"
@@ -572,7 +578,6 @@
         dibujarRutasViajes();
 
     </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../JS/supabase.js"></script>
+
 </body>
 </html>
