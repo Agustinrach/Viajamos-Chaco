@@ -399,56 +399,78 @@
 
         // MOSTRAR VIAJES
 
-        function mostrarViajes() {
-            const lista = document.getElementById("lista-viajes");
-            const viajes = obtenerViajes();
+async function mostrarViajes() {
+    const lista = document.getElementById("lista-viajes");
 
-            lista.replaceChildren();
+    lista.replaceChildren();
 
-            if (viajes.length === 0) {
-                const vacio = document.createElement("p");
-                vacio.className = "sin-viajes";
-                vacio.textContent = "Todavía no hay viajes publicados.";
+    const { data: viajes, error } = await db
+        .from("viaje")
+        .select("*")
+        .order("creado_en", { ascending: false });
 
-                lista.appendChild(vacio);
-                return;
-            }
+    if (error) {
+        console.error(error);
 
-            viajes.slice().reverse().forEach(function(viaje) {
-                const tarjeta = document.createElement("article");
-                tarjeta.className = "tarjeta-viaje";
+        const aviso = document.createElement("p");
+        aviso.textContent = "Error al cargar los viajes.";
+        lista.appendChild(aviso);
+        return;
+    }
 
-                const titulo = document.createElement("h3");
-                titulo.textContent = viaje.origen + " → " + viaje.destino;
+    if (!viajes || viajes.length === 0) {
+        const aviso = document.createElement("p");
+        aviso.className = "sin-viajes";
+        aviso.textContent = "Todavía no hay viajes publicados.";
+        lista.appendChild(aviso);
+        return;
+    }
 
-                const conductor = document.createElement("p");
-                conductor.textContent = "Conductor: " + viaje.conductor;
+    viajes.forEach(function(viaje) {
+        const tarjeta = document.createElement("article");
+        tarjeta.className = "tarjeta-viaje";
 
-                const fechaHora = document.createElement("p");
-                fechaHora.textContent =
-                    "Fecha: " + viaje.fecha + " | Hora: " + viaje.hora;
+        const titulo = document.createElement("h3");
+        titulo.textContent =
+            viaje.origen + " → " + viaje.destino;
 
-                const asientosPrecio = document.createElement("p");
-                asientosPrecio.textContent =
-                    "Asientos: " + viaje.asientos +
-                    " | Precio por pasajero: $" + viaje.precio;
+        const conductor = document.createElement("p");
+        conductor.textContent =
+            "Conductor: " + viaje.nombre_conductor;
 
-                tarjeta.append(
-                    titulo,
-                    conductor,
-                    fechaHora,
-                    asientosPrecio
-                );
+        const fechaHora = document.createElement("p");
+        fechaHora.textContent =
+            "Fecha: " + viaje.fecha +
+            " | Hora: " + viaje.hora;
 
-                if (viaje.detalles || viaje.descripcion) {
-                    const detalles = document.createElement("p");
-                    detalles.textContent = viaje.detalles || viaje.descripcion;
-                    tarjeta.appendChild(detalles);
-                }
+        const asientos = document.createElement("p");
+        asientos.textContent =
+            "Asientos disponibles: " +
+            viaje.asientos_disponibles;
 
-                lista.appendChild(tarjeta);
-            });
+        const precio = document.createElement("p");
+        precio.textContent =
+            "Precio por pasajero: $" +
+            viaje.precio_por_pasajero;
+
+        tarjeta.append(
+            titulo,
+            conductor,
+            fechaHora,
+            asientos,
+            precio
+        );
+
+        if (viaje.descripcion) {
+            const descripcion = document.createElement("p");
+            descripcion.textContent = viaje.descripcion;
+            tarjeta.appendChild(descripcion);
         }
+
+        lista.appendChild(tarjeta);
+    });
+}
+
 
 
         // CERRAR CON ESCAPE

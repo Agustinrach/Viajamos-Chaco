@@ -130,3 +130,75 @@ if (loginForm) {
 }
 
 actualizarEstadoUsuario();
+
+/* =====================================
+   PUBLICAR VIAJES EN LA TABLA "viaje"
+===================================== */
+
+const publicarForm = document.getElementById("form-publicar");
+
+if (publicarForm) {
+    publicarForm.addEventListener("submit", async function(evento) {
+        evento.preventDefault();
+
+        const mensaje = document.getElementById("mensaje-publicar");
+
+        const origen = document.getElementById("origen-viaje").value;
+        const destino = document.getElementById("destino-viaje").value;
+
+        if (origen === destino) {
+            mensaje.textContent = "El origen y el destino deben ser diferentes.";
+            return;
+        }
+
+        const viaje = {
+            nombre_conductor: document.getElementById("nombre-conductor").value.trim(),
+            origen: origen,
+            destino: destino,
+            fecha: document.getElementById("fecha-viaje").value,
+            hora: document.getElementById("hora-viaje").value,
+            asientos_disponibles: Number(
+                document.getElementById("asientos-viaje").value
+            ),
+            precio_por_pasajero: Number(
+                document.getElementById("precio-viaje").value
+            ),
+            descripcion: document.getElementById("detalles-viaje").value.trim()
+        };
+
+        mensaje.textContent = "Publicando viaje...";
+
+        const boton = publicarForm.querySelector(
+            ".boton-enviar-viaje"
+        );
+
+        boton.disabled = true;
+
+        const { error } = await db
+            .from("viaje")
+            .insert([viaje]);
+
+        boton.disabled = false;
+
+        if (error) {
+            console.error("Error de Supabase:", error);
+            mensaje.textContent =
+                "No se pudo publicar el viaje: " + error.message;
+            return;
+        }
+
+        publicarForm.reset();
+        mensaje.textContent = "";
+
+        const modal = document.getElementById("modal-publicar");
+
+        if (modal) {
+            modal.classList.remove("mostrar");
+            modal.setAttribute("aria-hidden", "true");
+        }
+
+        document.body.classList.remove("modal-viaje-abierto");
+
+        alert("¡Tu viaje se publicó correctamente!");
+    });
+}
