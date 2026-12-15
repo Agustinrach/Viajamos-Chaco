@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Publicá tu viaje - Chaco Comparte</title>
+
+    <link rel="stylesheet" href="../CSS/publicar.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header>
+        <div class="marca">CHACO COMPARTE</div>
+        <a href="inicio.html" class="volver">← Volver al inicio</a>
+    </header>
+
+    <main>
+        <h1>PUBLICÁ TU VIAJE</h1>
+
+        <p class="introduccion">
+            Completá los datos de tu recorrido para compartirlo
+            con otras personas.
+        </p>
+
+        <form class="formulario" id="formulario-viaje">
+
+            <div class="grupo">
+                <label for="conductor">Nombre del conductor</label>
+                <input type="text" id="conductor"
+                    placeholder="Tu nombre" required>
+            </div>
+
+            <div class="fila">
+                <div class="grupo">
+                    <label for="origen">Ciudad de origen</label>
+                    <input type="text" id="origen"
+                        placeholder="Ej: Resistencia" required>
+                </div>
+
+                <div class="grupo">
+                    <label for="destino">Ciudad de destino</label>
+                    <input type="text" id="destino"
+                        placeholder="Ej: Charata" required>
+                </div>
+            </div>
+
+            <div class="fila">
+                <div class="grupo">
+                    <label for="fecha">Fecha del viaje</label>
+                    <input type="date" id="fecha" required>
+                </div>
+
+                <div class="grupo">
+                    <label for="hora">Horario de salida</label>
+                    <input type="time" id="hora" required>
+                </div>
+            </div>
+
+            <div class="fila">
+                <div class="grupo">
+                    <label for="asientos">Asientos disponibles</label>
+                    <select id="asientos" required>
+                        <option value="">Seleccionar</option>
+                        <option value="1">1 asiento</option>
+                        <option value="2">2 asientos</option>
+                        <option value="3">3 asientos</option>
+                        <option value="4">4 asientos</option>
+                        <option value="5">5 asientos</option>
+                    </select>
+                </div>
+
+                <div class="grupo">
+                    <label for="precio">Precio por pasajero ($)</label>
+                    <input type="number" id="precio"
+                        min="0" step="1"
+                        placeholder="Ej: 5000" required>
+                </div>
+            </div>
+
+            <div class="grupo">
+                <label for="descripcion">Descripción del viaje</label>
+                <textarea id="descripcion"
+                    placeholder="Agregá información sobre el recorrido..."></textarea>
+            </div>
+
+            <button type="submit" class="boton-publicar">
+                PUBLICAR VIAJE
+            </button>
+
+            <div class="mensaje" id="mensaje">
+                ¡Tu viaje fue publicado correctamente!
+            </div>
+
+        </form>
+    </main>
+
+    <footer>
+        CHACO COMPARTE © 2026
+    </footer>
+
+    <script>
+        const formulario = document.getElementById("formulario-viaje");
+        const mensaje = document.getElementById("mensaje");
+        const fechaInput = document.getElementById("fecha");
+
+        const hoy = new Date();
+
+        const fechaLocal = new Date(
+            hoy.getTime() - hoy.getTimezoneOffset() * 60000
+        ).toISOString().split("T")[0];
+
+        fechaInput.min = fechaLocal;
+
+        formulario.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const viaje = {
+                id: Date.now(),
+                conductor: document.getElementById("conductor").value.trim(),
+                origen: document.getElementById("origen").value.trim(),
+                destino: document.getElementById("destino").value.trim(),
+                fecha: fechaInput.value,
+                hora: document.getElementById("hora").value,
+                asientos: document.getElementById("asientos").value,
+                precio: document.getElementById("precio").value,
+                descripcion: document.getElementById("descripcion").value.trim()
+            };
+
+            const fechaViaje = new Date(viaje.fecha + "T" + viaje.hora);
+
+            if (
+                !viaje.conductor ||
+                !viaje.origen ||
+                !viaje.destino ||
+                viaje.origen.toLowerCase() === viaje.destino.toLowerCase() ||
+                Number(viaje.precio) < 0 ||
+                fechaViaje < new Date()
+            ) {
+                alert("Revisá los datos. La fecha y el horario deben ser futuros y el origen y destino deben ser distintos.");
+                return;
+            }
+
+            let viajes = JSON.parse(
+                localStorage.getItem("chacoViajesDemo") || "[]"
+            );
+
+            viajes.push(viaje);
+
+            localStorage.setItem(
+                "chacoViajesDemo",
+                JSON.stringify(viajes)
+            );
+
+            mensaje.style.display = "block";
+
+            formulario.reset();
+
+            fechaInput.min = fechaLocal;
+
+            mensaje.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+        });
+    </script>
+
+</body>
+</html>

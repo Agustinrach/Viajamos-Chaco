@@ -1,0 +1,161 @@
+:root {
+    --verde: #263f2c;
+    --verde-claro: #49684b;
+    --azul: #397eaa;
+    --amarillo: #f1c344;
+    --blanco: #fffefa;
+    --fondo-pie: #f3f0e4;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', Arial, sans-serif;
+    background: var(--fondo-pie);
+    color: var(--verde);
+    min-height: 100vh;
+}
+
+header {
+    background: var(--verde);
+    color: white;
+    padding: 22px 5.5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.marca {
+    font-family: 'Oswald', sans-serif;
+    font-size: 27px;
+    font-weight: 600;
+}
+
+.volver {
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.volver:hover {
+    color: var(--amarillo);
+}
+
+main {
+    width: 90%;
+    max-width: 720px;
+    margin: 45px auto;
+}
+
+h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 35px;
+    margin-bottom: 8px;
+}
+
+.introduccion {
+    margin-bottom: 25px;
+    color: #555;
+    line-height: 1.5;
+}
+
+.formulario {
+    background: var(--blanco);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #00000012;
+}
+
+.grupo {
+    margin-bottom: 19px;
+}
+
+label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: 700;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 15px;
+    background: white;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid var(--azul);
+    border-color: var(--azul);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 95px;
+}
+
+.fila {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.boton-publicar {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    background: var(--azul);
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.boton-publicar:hover {
+    background: var(--verde);
+}
+
+.mensaje {
+    display: none;
+    margin-top: 18px;
+    padding: 14px;
+    border-radius: 6px;
+    background: #e3f2e3;
+    color: var(--verde);
+    line-height: 1.5;
+}
+
+footer {
+    text-align: center;
+    padding: 22px;
+    background: var(--verde);
+    color: white;
+    margin-top: 50px;
+}
+
+@media (max-width: 600px) {
+    .fila {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .formulario {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 29px;
+    }
+}

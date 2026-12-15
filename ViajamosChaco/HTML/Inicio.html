@@ -15,7 +15,7 @@
 <body>
 
     <header class="encabezado">
-        <a href="#" class="marca">
+        <a href="inicio.html" class="marca">
             <div class="logo">
                 <svg viewBox="0 0 100 80" role="img" aria-label="Logo Chaco Comparte">
                     <polygon points="5,31 35,3 53,30 28,58"
@@ -46,7 +46,6 @@
     </header>
 
     <main class="contenido">
-
         <section class="presentacion">
 
             <div class="presentacion-texto">
@@ -56,7 +55,8 @@
                 </h1>
 
                 <div class="acciones">
-                    <a href="#" class="boton boton-azul" id="abrir-publicar">
+
+                    <a href="publicar.html" class="boton boton-azul">
                         <span class="icono-auto">🚘</span>
                         PUBLICÁ TU VIAJE
                     </a>
@@ -65,6 +65,7 @@
                         <span class="icono-persona">👤</span>
                         BUSCO UN VIAJE
                     </a>
+
                 </div>
             </div>
 
@@ -115,21 +116,19 @@
             </div>
 
             <div class="login-pestanas">
-                <button type="button" class="pestana activa"
-                    id="pestana-iniciar">
+                <button type="button" class="pestana activa" id="pestana-iniciar">
                     Iniciar sesión
                 </button>
 
-                <button type="button" class="pestana"
-                    id="pestana-registro">
+                <button type="button" class="pestana" id="pestana-registro">
                     Registrarse
                 </button>
             </div>
 
-            <!-- FORMULARIO DE INICIO DE SESIÓN -->
+            <!-- FORMULARIO DE LOGIN -->
             <form id="form-login">
-
                 <h3 id="titulo-login">¡Bienvenido nuevamente!</h3>
+
                 <p class="login-descripcion">
                     Ingresá a tu cuenta de Chaco Comparte.
                 </p>
@@ -143,6 +142,7 @@
                 <div class="campo-clave">
                     <input type="password" id="clave-login"
                         placeholder="Ingresá tu contraseña" required>
+
                     <button type="button" class="ver-clave"
                         data-target="clave-login">Ver</button>
                 </div>
@@ -153,13 +153,12 @@
 
                 <p class="mensaje-formulario" id="mensaje-login"
                     aria-live="polite"></p>
-
             </form>
 
             <!-- FORMULARIO DE REGISTRO -->
             <form id="form-registro" hidden>
-
                 <h3>¡Unite a Chaco Comparte!</h3>
+
                 <p class="login-descripcion">
                     Creá tu cuenta para comenzar a viajar.
                 </p>
@@ -183,6 +182,7 @@
                 <div class="campo-clave">
                     <input type="password" id="clave-registro"
                         placeholder="Creá una contraseña" minlength="8" required>
+
                     <button type="button" class="ver-clave"
                         data-target="clave-registro">Ver</button>
                 </div>
@@ -193,95 +193,45 @@
 
                 <p class="mensaje-formulario" id="mensaje-registro"
                     aria-live="polite"></p>
-
             </form>
 
             <p class="login-seguridad">
                 Tu comunidad de viajes compartidos.
             </p>
-
         </div>
     </div>
 
 
-
-    <!-- VENTANA PARA PUBLICAR UN VIAJE -->
-    <div class="modal-viaje" id="modal-publicar" aria-hidden="true">
-        <div class="panel-viaje" role="dialog" aria-modal="true" aria-labelledby="titulo-publicar">
-            <button type="button" class="cerrar-viaje" data-cerrar="modal-publicar" aria-label="Cerrar">×</button>
-            <h2 id="titulo-publicar">PUBLICÁ TU VIAJE</h2>
-            <p class="descripcion-viaje">Completá los datos de tu recorrido.</p>
-
-            <form id="form-publicar">
-                <label for="nombre-conductor">Nombre del conductor</label>
-                <input id="nombre-conductor" type="text" maxlength="60" required>
-
-                <label for="origen-viaje">Lugar de salida</label>
-                <select id="origen-viaje" required>
-                    <option value="">Seleccioná el origen</option>
-                    <option>Resistencia</option>
-                    <option>Presidencia Roque Sáenz Peña</option>
-                    <option>Charata</option>
-                    <option>Villa Ángela</option>
-                    <option>General San Martín</option>
-                    <option>Juan José Castelli</option>
-                    <option>Machagai</option>
-                    <option>Quitilipi</option>
-                    <option>Las Breñas</option>
-                    <option>Otra localidad</option>
-                </select>
-
-                <label for="destino-viaje">Lugar de destino</label>
-                <select id="destino-viaje" required>
-                    <option value="">Seleccioná el destino</option>
-                    <option>Resistencia</option>
-                    <option>Presidencia Roque Sáenz Peña</option>
-                    <option>Charata</option>
-                    <option>Villa Ángela</option>
-                    <option>General San Martín</option>
-                    <option>Juan José Castelli</option>
-                    <option>Machagai</option>
-                    <option>Quitilipi</option>
-                    <option>Las Breñas</option>
-                    <option>Otra localidad</option>
-                </select>
-
-                <label for="fecha-viaje">Fecha del viaje</label>
-                <input id="fecha-viaje" type="date" required>
-
-                <label for="hora-viaje">Horario de salida</label>
-                <input id="hora-viaje" type="time" required>
-
-                <label for="asientos-viaje">Asientos disponibles</label>
-                <input id="asientos-viaje" type="number" min="1" max="8" required>
-
-                <label for="precio-viaje">Precio por pasajero ($)</label>
-                <input id="precio-viaje" type="number" min="0" step="1" required>
-
-                <label for="detalles-viaje">Información adicional</label>
-                <textarea id="detalles-viaje" rows="3" maxlength="300"
-                    placeholder="Detalles del recorrido (opcional)"></textarea>
-
-                <button type="submit" class="boton-enviar-viaje">PUBLICAR VIAJE</button>
-                <p class="mensaje-viaje" id="mensaje-publicar" aria-live="polite"></p>
-            </form>
-        </div>
-    </div>
-
-    <!-- VENTANA PARA BUSCAR VIAJES PUBLICADOS -->
+    <!-- VENTANA PARA BUSCAR VIAJES -->
     <div class="modal-viaje" id="modal-buscar" aria-hidden="true">
-        <div class="panel-viaje" role="dialog" aria-modal="true" aria-labelledby="titulo-buscar">
-            <button type="button" class="cerrar-viaje" data-cerrar="modal-buscar" aria-label="Cerrar">×</button>
+
+        <div class="panel-viaje" role="dialog"
+            aria-modal="true" aria-labelledby="titulo-buscar">
+
+            <button type="button" class="cerrar-viaje"
+                data-cerrar="modal-buscar" aria-label="Cerrar">
+                ×
+            </button>
+
             <h2 id="titulo-buscar">VIAJES DISPONIBLES</h2>
-            <p class="descripcion-viaje">Viajes publicados desde este navegador.</p>
+
+            <p class="descripcion-viaje">
+                Viajes publicados desde este navegador.
+            </p>
+
             <div id="lista-viajes">
-                <p class="sin-viajes">Todavía no hay viajes publicados.</p>
+                <p class="sin-viajes">
+                    Todavía no hay viajes publicados.
+                </p>
             </div>
         </div>
     </div>
 
+
     <script>
-        // ELEMENTOS PRINCIPALES
+
+        // ELEMENTOS DEL LOGIN
+
         const modal = document.getElementById("modal-login");
         const abrirLogin = document.getElementById("abrir-login");
         const cerrarLogin = document.getElementById("cerrar-login");
@@ -292,8 +242,10 @@
         const pestanaIniciar = document.getElementById("pestana-iniciar");
         const pestanaRegistro = document.getElementById("pestana-registro");
 
-        // ABRIR VENTANA
-        function abrirVentana() {
+
+        // ABRIR LOGIN
+
+        function abrirVentanaLogin() {
             modal.classList.add("mostrar");
             modal.setAttribute("aria-hidden", "false");
             document.body.classList.add("modal-abierto");
@@ -302,39 +254,28 @@
             document.getElementById("correo-login").focus();
         }
 
-        // CERRAR VENTANA
-        function cerrarVentana() {
+
+        // CERRAR LOGIN
+
+        function cerrarVentanaLogin() {
             modal.classList.remove("mostrar");
             modal.setAttribute("aria-hidden", "true");
             document.body.classList.remove("modal-abierto");
         }
 
-       abrirLogin.addEventListener("click", function() {
-    const sesionGuardada = localStorage.getItem("usuarioChacoComparte");
-    if (sesionGuardada) {
-        localStorage.removeItem("usuarioChacoComparte");
-        actualizarEstadoUsuario();
-        return;
-    }
-    abrirVentana();
-});
-        cerrarLogin.addEventListener("click", cerrarVentana);
+        abrirLogin.addEventListener("click", abrirVentanaLogin);
+        cerrarLogin.addEventListener("click", cerrarVentanaLogin);
 
-        // CERRAR AL PRESIONAR FUERA
+
         modal.addEventListener("click", function(evento) {
             if (evento.target === modal) {
-                cerrarVentana();
+                cerrarVentanaLogin();
             }
         });
 
-        // CERRAR CON ESCAPE
-        document.addEventListener("keydown", function(evento) {
-            if (evento.key === "Escape" && modal.classList.contains("mostrar")) {
-                cerrarVentana();
-            }
-        });
 
-        // MOSTRAR INICIO DE SESIÓN
+        // MOSTRAR LOGIN
+
         function mostrarLogin() {
             formLogin.hidden = false;
             formRegistro.hidden = true;
@@ -346,7 +287,9 @@
             document.getElementById("mensaje-registro").textContent = "";
         }
 
+
         // MOSTRAR REGISTRO
+
         function mostrarRegistro() {
             formLogin.hidden = true;
             formRegistro.hidden = false;
@@ -361,7 +304,9 @@
         pestanaIniciar.addEventListener("click", mostrarLogin);
         pestanaRegistro.addEventListener("click", mostrarRegistro);
 
+
         // MOSTRAR U OCULTAR CONTRASEÑA
+
         document.querySelectorAll(".ver-clave").forEach(function(boton) {
             boton.addEventListener("click", function() {
                 const campo = document.getElementById(boton.dataset.target);
@@ -376,7 +321,9 @@
             });
         });
 
-        // RESPUESTA PROVISIONAL DEL INICIO DE SESIÓN
+
+        // RESPUESTA PROVISIONAL DEL LOGIN
+
         formLogin.addEventListener("submit", function(evento) {
             evento.preventDefault();
 
@@ -384,7 +331,9 @@
                 "La interfaz está lista. Para iniciar sesión necesitás conectar el sistema de usuarios.";
         });
 
+
         // RESPUESTA PROVISIONAL DEL REGISTRO
+
         formRegistro.addEventListener("submit", function(evento) {
             evento.preventDefault();
 
@@ -393,122 +342,74 @@
         });
 
 
-        // PUBLICAR Y BUSCAR VIAJES
-        const modalPublicar = document.getElementById("modal-publicar");
-        const modalBuscar = document.getElementById("modal-buscar");
-        const formPublicar = document.getElementById("form-publicar");
+        // BUSCAR VIAJES
 
-        function abrirModalViaje(modalViaje) {
-            modalViaje.classList.add("mostrar");
-            modalViaje.setAttribute("aria-hidden", "false");
+        const modalBuscar = document.getElementById("modal-buscar");
+
+
+        function abrirModalBuscar() {
+            modalBuscar.classList.add("mostrar");
+            modalBuscar.setAttribute("aria-hidden", "false");
             document.body.classList.add("modal-viaje-abierto");
         }
 
-        function cerrarModalViaje(modalViaje) {
-            modalViaje.classList.remove("mostrar");
-            modalViaje.setAttribute("aria-hidden", "true");
 
-            if (!document.querySelector(".modal-viaje.mostrar") &&
-                !modal.classList.contains("mostrar")) {
-                document.body.classList.remove("modal-viaje-abierto");
-            }
+        function cerrarModalBuscar() {
+            modalBuscar.classList.remove("mostrar");
+            modalBuscar.setAttribute("aria-hidden", "true");
+            document.body.classList.remove("modal-viaje-abierto");
         }
 
-        document.getElementById("abrir-publicar").addEventListener("click", function(evento) {
-            evento.preventDefault();
-            abrirModalViaje(modalPublicar);
-        });
 
         document.getElementById("abrir-buscar").addEventListener("click", function(evento) {
             evento.preventDefault();
+
             mostrarViajes();
-            abrirModalViaje(modalBuscar);
+            abrirModalBuscar();
         });
+
 
         document.querySelectorAll("[data-cerrar]").forEach(function(boton) {
-            boton.addEventListener("click", function() {
-                cerrarModalViaje(document.getElementById(boton.dataset.cerrar));
-            });
+            boton.addEventListener("click", cerrarModalBuscar);
         });
 
-        document.querySelectorAll(".modal-viaje").forEach(function(ventana) {
-            ventana.addEventListener("click", function(evento) {
-                if (evento.target === ventana) {
-                    cerrarModalViaje(ventana);
-                }
-            });
+
+        modalBuscar.addEventListener("click", function(evento) {
+            if (evento.target === modalBuscar) {
+                cerrarModalBuscar();
+            }
         });
 
-        // Coordenadas aproximadas de las localidades dentro del SVG original.
-        const posicionesViajes = {
-            "Charata": { x: 160, y: 196 },
-            "Resistencia": { x: 365, y: 272 },
-            "Presidencia Roque Sáenz Peña": { x: 280, y: 180 },
-            "Villa Ángela": { x: 280, y: 392 },
-            "General San Martín": { x: 230, y: 116 },
-            "Juan José Castelli": { x: 110, y: 300 },
-            "Machagai": { x: 282, y: 276 },
-            "Quitilipi": { x: 260, y: 258 },
-            "Las Breñas": { x: 135, y: 216 }
-        };
+
+        // OBTENER VIAJES GUARDADOS
 
         function obtenerViajes() {
             try {
-                const guardados = JSON.parse(localStorage.getItem("chacoViajesDemo"));
+                const guardados = JSON.parse(
+                    localStorage.getItem("chacoViajesDemo") || "[]"
+                );
+
                 return Array.isArray(guardados) ? guardados : [];
+
             } catch (error) {
                 return [];
             }
         }
 
-        function guardarViajes(viajes) {
-            localStorage.setItem("chacoViajesDemo", JSON.stringify(viajes));
-        }
 
-        formPublicar.addEventListener("submit", function(evento) {
-            evento.preventDefault();
-
-            const origen = document.getElementById("origen-viaje").value;
-            const destino = document.getElementById("destino-viaje").value;
-            const mensaje = document.getElementById("mensaje-publicar");
-
-            if (origen === destino) {
-                mensaje.textContent = "El origen y el destino deben ser diferentes.";
-                return;
-            }
-
-            const viaje = {
-                id: Date.now(),
-                conductor: document.getElementById("nombre-conductor").value.trim(),
-                origen: origen,
-                destino: destino,
-                fecha: document.getElementById("fecha-viaje").value,
-                hora: document.getElementById("hora-viaje").value,
-                asientos: document.getElementById("asientos-viaje").value,
-                precio: document.getElementById("precio-viaje").value,
-                detalles: document.getElementById("detalles-viaje").value.trim()
-            };
-
-            const viajes = obtenerViajes();
-            viajes.push(viaje);
-            guardarViajes(viajes);
-
-            dibujarRutasViajes();
-            formPublicar.reset();
-            mensaje.textContent = "";
-            cerrarModalViaje(modalPublicar);
-            alert("¡Viaje publicado correctamente!");
-        });
+        // MOSTRAR VIAJES
 
         function mostrarViajes() {
             const lista = document.getElementById("lista-viajes");
             const viajes = obtenerViajes();
+
             lista.replaceChildren();
 
             if (viajes.length === 0) {
                 const vacio = document.createElement("p");
                 vacio.className = "sin-viajes";
                 vacio.textContent = "Todavía no hay viajes publicados.";
+
                 lista.appendChild(vacio);
                 return;
             }
@@ -524,17 +425,24 @@
                 conductor.textContent = "Conductor: " + viaje.conductor;
 
                 const fechaHora = document.createElement("p");
-                fechaHora.textContent = "Fecha: " + viaje.fecha + " | Hora: " + viaje.hora;
+                fechaHora.textContent =
+                    "Fecha: " + viaje.fecha + " | Hora: " + viaje.hora;
 
                 const asientosPrecio = document.createElement("p");
                 asientosPrecio.textContent =
-                    "Asientos: " + viaje.asientos + " | Precio por pasajero: $" + viaje.precio;
+                    "Asientos: " + viaje.asientos +
+                    " | Precio por pasajero: $" + viaje.precio;
 
-                tarjeta.append(titulo, conductor, fechaHora, asientosPrecio);
+                tarjeta.append(
+                    titulo,
+                    conductor,
+                    fechaHora,
+                    asientosPrecio
+                );
 
-                if (viaje.detalles) {
+                if (viaje.detalles || viaje.descripcion) {
                     const detalles = document.createElement("p");
-                    detalles.textContent = viaje.detalles;
+                    detalles.textContent = viaje.detalles || viaje.descripcion;
                     tarjeta.appendChild(detalles);
                 }
 
@@ -542,51 +450,21 @@
             });
         }
 
-        function dibujarRutasViajes() {
-            const grupo = document.getElementById("rutas-dinamicas");
 
-            // El mapa ahora es una imagen fija; los viajes publicados siguen
-            // apareciendo en la lista, pero no se dibujan rutas sobre la imagen.
-            if (!grupo) return;
+        // CERRAR CON ESCAPE
 
-            grupo.replaceChildren();
-
-            obtenerViajes().forEach(function(viaje) {
-                const inicio = posicionesViajes[viaje.origen];
-                const fin = posicionesViajes[viaje.destino];
-
-                // Si la localidad no está ubicada en el mapa, el viaje sigue apareciendo en la lista.
-                if (!inicio || !fin) return;
-
-                const ruta = document.createElementNS("http://www.w3.org/2000/svg", "path");
-                ruta.setAttribute("d", "M " + inicio.x + " " + inicio.y +
-                    " L " + fin.x + " " + fin.y);
-                ruta.setAttribute("class", "ruta-viaje-publicado");
-                grupo.appendChild(ruta);
-
-                [inicio, fin].forEach(function(punto) {
-                    const circulo = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-                    circulo.setAttribute("cx", punto.x);
-                    circulo.setAttribute("cy", punto.y);
-                    circulo.setAttribute("r", "5");
-                    circulo.setAttribute("class", "punto-viaje-publicado");
-                    grupo.appendChild(circulo);
-                });
-            });
-        }
-
-        // Cerrar también los nuevos modales con Escape.
         document.addEventListener("keydown", function(evento) {
             if (evento.key === "Escape") {
-                cerrarModalViaje(modalPublicar);
-                cerrarModalViaje(modalBuscar);
+                cerrarVentanaLogin();
+                cerrarModalBuscar();
             }
         });
 
-        dibujarRutasViajes();
-
     </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../JS/supabase.js"></script>
+
+    <!-- SUPABASE -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../JS/supabase.js"></script>
+
 </body>
 </html>
