@@ -63,6 +63,145 @@ h1 {
     line-height: 1.5;
 }
 
+/* Mapa interactivo de ruta */
+.mapa-selector {
+    background: var(--blanco);
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #00000012;
+    margin-bottom: 24px;
+}
+
+.mapa-encabezado {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.mapa-encabezado h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 22px;
+    margin: 0;
+}
+
+.modo-seleccion {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.btn-modo {
+    padding: 8px 12px;
+    border: 1px solid var(--verde);
+    background: white;
+    color: var(--verde);
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.btn-modo.activo-origen {
+    background: var(--verde);
+    color: white;
+}
+
+.btn-modo.activo-destino {
+    background: var(--azul);
+    border-color: var(--azul);
+    color: white;
+}
+
+.btn-limpiar-ruta {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    background: #f7f7f7;
+    color: #333;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.mapa-lienzo {
+    position: relative;
+    width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #d5d2c5;
+}
+
+.mapa-lienzo img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.mapa-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.linea-ruta {
+    stroke: var(--azul);
+    stroke-width: 4;
+    stroke-dasharray: 8 6;
+    stroke-linecap: round;
+}
+
+.punto-ciudad {
+    cursor: pointer;
+    transition: transform 0.15s ease;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.punto-ciudad:hover {
+    transform: scale(1.25);
+}
+
+.punto-ciudad circle {
+    fill: var(--amarillo);
+    stroke: var(--verde);
+    stroke-width: 2.5;
+}
+
+.punto-ciudad.es-origen circle {
+    fill: #2e8b57;
+    stroke: #ffffff;
+    stroke-width: 3;
+}
+
+.punto-ciudad.es-destino circle {
+    fill: var(--azul);
+    stroke: #ffffff;
+    stroke-width: 3;
+}
+
+.etiqueta-ciudad {
+    font-family: 'Roboto', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    fill: #1b2b1f;
+    paint-order: stroke;
+    stroke: #fffefa;
+    stroke-width: 3px;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+
+.resumen-ruta {
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--verde);
+    font-weight: 500;
+}
+
+/* Formulario */
 .formulario {
     background: var(--blanco);
     padding: 30px;
@@ -135,6 +274,10 @@ textarea {
     background: #e3f2e3;
     color: var(--verde);
     line-height: 1.5;
+}
+
+.mensaje:not(:empty) {
+    display: block;
 }
 
 footer {

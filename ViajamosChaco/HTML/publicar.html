@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -25,9 +24,41 @@
     <h1>PUBLICÁ TU VIAJE</h1>
 
     <p class="introduccion">
-        Completá los datos de tu recorrido para compartirlo
-        con otras personas.
+        Completá los datos de tu recorrido o hacé clic en el mapa para marcar
+        tu punto de salida y el destino.
     </p>
+
+    <section class="mapa-selector" aria-label="Mapa interactivo de ruta">
+        <div class="mapa-encabezado">
+            <h2>MAPA DE RUTA</h2>
+            <div class="modo-seleccion">
+                <button type="button" class="btn-modo activo-origen" id="btn-modo-origen">
+                    1. Elegir origen
+                </button>
+                <button type="button" class="btn-modo" id="btn-modo-destino">
+                    2. Elegir destino
+                </button>
+                <button type="button" class="btn-limpiar-ruta" id="btn-limpiar-ruta">
+                    Limpiar línea
+                </button>
+            </div>
+        </div>
+
+        <div class="mapa-lienzo">
+            <img
+                src="https://raw.githubusercontent.com/Agustinrach/Viajamos-Chaco/Mateo/Gemini_Generated_Image_4dppph4dppph4dpp.jpg"
+                alt="Mapa de la provincia del Chaco">
+
+            <svg class="mapa-svg" id="svg-mapa" viewBox="0 0 500 450" role="img" aria-label="Puntos de localidades del Chaco">
+                <line id="linea-viaje" class="linea-ruta" x1="0" y1="0" x2="0" y2="0" visibility="hidden"></line>
+                <g id="capa-puntos"></g>
+            </svg>
+        </div>
+
+        <p class="resumen-ruta" id="resumen-ruta">
+            Seleccioná primero el punto de salida (verde) y luego el destino (azul).
+        </p>
+    </section>
 
     <form class="formulario" id="formulario-viaje">
 
@@ -103,6 +134,133 @@
 <footer>
     CHACO COMPARTE © 2026
 </footer>
+
+<script>
+    const localidadesChaco = {
+        "General San Martín": { x: 230, y: 116 },
+        "Presidencia Roque Sáenz Peña": { x: 280, y: 180 },
+        "Charata": { x: 160, y: 196 },
+        "Las Breñas": { x: 135, y: 216 },
+        "Quitilipi": { x: 260, y: 258 },
+        "Machagai": { x: 282, y: 276 },
+        "Resistencia": { x: 451, y: 376 },
+        "Juan José Castelli": { x: 110, y: 300 },
+        "Villa Ángela": { x: 280, y: 392 }
+    };
+
+    const capaPuntos = document.getElementById("capa-puntos");
+    const lineaViaje = document.getElementById("linea-viaje");
+    const inputOrigen = document.getElementById("origen");
+    const inputDestino = document.getElementById("destino");
+    const resumenRuta = document.getElementById("resumen-ruta");
+
+    const btnModoOrigen = document.getElementById("btn-modo-origen");
+    const btnModoDestino = document.getElementById("btn-modo-destino");
+    const btnLimpiarRuta = document.getElementById("btn-limpiar-ruta");
+
+    let modoActual = "origen"; // "origen" | "destino"
+
+    function setModo(nuevoModo) {
+        modoActual = nuevoModo;
+        btnModoOrigen.classList.toggle("activo-origen", modoActual === "origen");
+        btnModoDestino.classList.toggle("activo-destino", modoActual === "destino");
+    }
+
+    btnModoOrigen.addEventListener("click", () => setModo("origen"));
+    btnModoDestino.addEventListener("click", () => setModo("destino"));
+
+    btnLimpiarRuta.addEventListener("click", () => {
+        inputOrigen.value = "";
+        inputDestino.value = "";
+        setModo("origen");
+        actualizarMapa();
+    });
+
+    function buscarLocalidad(nombre) {
+        const normalizado = (nombre || "").trim().toLowerCase();
+        if (!normalizado) return null;
+
+        for (const [ciudad, coords] of Object.entries(localidadesChaco)) {
+            if (ciudad.toLowerCase() === normalizado) {
+                return { ciudad, ...coords };
+            }
+        }
+        return null;
+    }
+
+    function actualizarMapa() {
+        const origenMatch = buscarLocalidad(inputOrigen.value);
+        const destinoMatch = buscarLocalidad(inputDestino.value);
+
+        document.querySelectorAll(".punto-ciudad").forEach((grupo) => {
+            const ciudad = grupo.dataset.ciudad;
+            grupo.classList.toggle("es-origen", origenMatch?.ciudad === ciudad);
+            grupo.classList.toggle("es-destino", destinoMatch?.ciudad === ciudad);
+        });
+
+        if (origenMatch && destinoMatch) {
+            lineaViaje.setAttribute("x1", origenMatch.x);
+            lineaViaje.setAttribute("y1", origenMatch.y);
+            lineaViaje.setAttribute("x2", destinoMatch.x);
+            lineaViaje.setAttribute("y2", destinoMatch.y);
+            lineaViaje.setAttribute("visibility", "visible");
+            resumenRuta.textContent = `Ruta: ${origenMatch.ciudad} → ${destinoMatch.ciudad}`;
+        } else {
+            lineaViaje.setAttribute("visibility", "hidden");
+            if (origenMatch) {
+                resumenRuta.textContent = `Origen: ${origenMatch.ciudad}. Ahora hacé clic en el destino.`;
+            } else if (destinoMatch) {
+                resumenRuta.textContent = `Destino: ${destinoMatch.ciudad}. Ahora hacé clic en el origen.`;
+            } else {
+                resumenRuta.textContent = "Seleccioná primero el punto de salida (verde) y luego el destino (azul).";
+            }
+        }
+    }
+
+    Object.entries(localidadesChaco).forEach(([ciudad, coords]) => {
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        g.classList.add("punto-ciudad");
+        g.dataset.ciudad = ciudad;
+
+        const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        circle.setAttribute("cx", coords.x);
+        circle.setAttribute("cy", coords.y);
+        circle.setAttribute("r", "7");
+
+        const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        text.setAttribute("x", coords.x + 10);
+        text.setAttribute("y", coords.y + 4);
+        text.classList.add("etiqueta-ciudad");
+        text.textContent = ciudad;
+
+        g.append(circle, text);
+
+        g.addEventListener("click", () => {
+            if (modoActual === "origen") {
+                inputOrigen.value = ciudad;
+                setModo("destino");
+            } else {
+                inputDestino.value = ciudad;
+                setModo("origen");
+            }
+            actualizarMapa();
+        });
+
+        capaPuntos.appendChild(g);
+    });
+
+    inputOrigen.addEventListener("input", actualizarMapa);
+    inputDestino.addEventListener("input", actualizarMapa);
+
+    const sesion = localStorage.getItem("usuarioChacoComparte");
+    const inputConductor = document.getElementById("conductor");
+    if (sesion && inputConductor && !inputConductor.value) {
+        try {
+            const usuario = JSON.parse(sesion);
+            inputConductor.value = `${usuario.nombre || ""} ${usuario.apellido || ""}`.trim();
+        } catch (e) {}
+    }
+</script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../JS/supabase.js"></script>
